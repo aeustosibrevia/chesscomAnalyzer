@@ -1,4 +1,10 @@
-function ArchivesList(props) {
+interface ArchivesListProps {
+    archives: string[],
+    username: string,
+    fetchGames: (url: string, username: string) => Promise<void>,
+}
+
+function ArchivesList(props: ArchivesListProps) {
 
     const { archives, fetchGames, username } = props
 

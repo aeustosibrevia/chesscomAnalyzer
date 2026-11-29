@@ -27,7 +27,7 @@ function App() {
 
   return (
     <>
-      <SearchForm fetchArchives={fetchArchives} username={username} setUsername={setUsername} />
+      <SearchForm fetchArchives={fetchArchives} setUsername={setUsername} />
       <ArchivesList archives={archives} fetchGames={fetchGames} username={username} />
       <GamesList games={games} username={username} />
     </>

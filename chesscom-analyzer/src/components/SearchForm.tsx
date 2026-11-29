@@ -1,10 +1,18 @@
-function SearchForm(props) {
+import {type SubmitEvent, useState} from "react";
 
-    const {fetchArchives, username, setUsername} = props;
+interface SearchFormProps {
+    setUsername: (username: string) => void,
+    fetchArchives: (username: string) => Promise<void>,
+}
 
-    async function onSubmit(e) {
+function SearchForm(props: SearchFormProps) {
+    const [usernameInput, setUsernameInput] = useState('');
+    const {fetchArchives, setUsername} = props;
+
+    async function onSubmit(e: SubmitEvent<HTMLFormElement>) {
         e.preventDefault();
-        await fetchArchives(username);
+        await fetchArchives(usernameInput);
+        setUsername(usernameInput);
     }
 
     return (
@@ -12,8 +20,8 @@ function SearchForm(props) {
             <input className="SearchForm__input"
                    type="text"
                    placeholder="Username"
-                   value={username}
-                   onChange={(e) => setUsername(e.target.value)}
+                   value={usernameInput}
+                   onChange={(e) => setUsernameInput(e.target.value)}
                    required />
             <button type="submit">Search</button>
         </form>
