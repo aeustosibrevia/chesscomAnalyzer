@@ -1,9 +1,6 @@
-import {useState} from "react";
-
 function SearchForm(props) {
-    const [username, setUsername] = useState('');
 
-    const {fetchArchives} = props;
+    const {fetchArchives, username, setUsername} = props;
 
     async function onSubmit(e) {
         e.preventDefault();

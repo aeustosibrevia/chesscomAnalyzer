@@ -15,15 +15,18 @@ const toUserGame = (game: Game, username: string): UserGame => {
     let user;
     let opponent;
     let userColor: PlayerColor;
+    let opponentColor: PlayerColor;
 
     if ( normalizedWhiteUsername === normalizedUsername ) {
         user = game.white;
         opponent = game.black;
         userColor = 'white';
+        opponentColor = 'black';
     } else if ( normalizedBlackUsername === normalizedUsername ) {
         user = game.black;
         opponent = game.white;
         userColor = 'black';
+        opponentColor = 'white';
     } else {
         throw new Error("No such player in this game.");
     }
@@ -36,6 +39,7 @@ const toUserGame = (game: Game, username: string): UserGame => {
         user,
         opponent,
         userColor,
+        opponentColor,
         outcome,
         url: game.url,
         timeClass: game.time_class,

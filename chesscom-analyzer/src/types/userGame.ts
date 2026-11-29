@@ -8,6 +8,7 @@ export interface UserGame {
     user: Player;
     opponent: Player;
     userColor: PlayerColor;
+    opponentColor: PlayerColor;
     outcome: Outcome;
     url: string;
     timeClass: TimeClass;
