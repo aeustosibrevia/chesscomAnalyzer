@@ -1,4 +1,5 @@
 import type {ArchivesResponse, Game, GamesResponse} from "../types/chesscom.ts";
+import {normalizeUsername} from "../utils.ts";
 
 const BASE = 'https://api.chess.com/pub/player';
 
@@ -22,7 +23,7 @@ const fetchJson = async <T>(url: string, errorMessage: string): Promise<T> => {
 }
 
 export const getArchiveUrls = async (username: string): Promise<string[]> => {
-    const normalizedUsername = username.toLowerCase().trim();
+    const normalizedUsername = normalizeUsername(username);
     const url = `${BASE}/${encodeURIComponent(normalizedUsername)}/games/archives`;
 
     const data = await fetchJson<ArchivesResponse>(url, "Failed to fetch archives");

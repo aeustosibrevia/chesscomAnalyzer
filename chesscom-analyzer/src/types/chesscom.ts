@@ -7,8 +7,8 @@ export type Rules = 'chess' | 'chess960' | 'bughouse' | 'kingofthehill' | 'three
 
 
 export interface Player {
-    rating: number;
     username: string;
+    rating: number;
     result: Result;
 }
 
